@@ -1,0 +1,59 @@
+name: 환율 갱신
+
+on:
+  schedule:
+    # 매일 한국 시각 오전 5시 23분. 작업이 몰리는 정각은 피한다.
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/exchange-rate.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: exchange-rate
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 환율을 받아 확인한다
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 5 --retry-all-errors \
+            https://api.frankfurter.dev/v2/rate/USD/KRW --output "$RUNNER_TEMP/rate.json"
+
+          # 앱과 같은 범위로 확인하고, 이미 올린 환율보다 이전 날짜는 받지 않는다. 이상하면 여기서 멈춘다.
+          previous=$(jq --raw-output '.date' v1/usd-krw.json 2>/dev/null || echo '2026-01-01')
+          tomorrow=$(date --utc --date='tomorrow' +%F)
+          jq --exit-status --arg previous "$previous" --arg tomorrow "$tomorrow" '
+            .base == "USD" and .quote == "KRW"
+            and (.rate | type == "number" and . >= 100 and . <= 10000)
+            and (.date | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
+            and .date >= $previous and .date <= $tomorrow
+          ' "$RUNNER_TEMP/rate.json"
+
+          jq '{base, quote, date, rate, source: "Frankfurter (https://frankfurter.dev)"}' \
+            "$RUNNER_TEMP/rate.json" > "$RUNNER_TEMP/usd-krw.json"
+          mv "$RUNNER_TEMP/usd-krw.json" v1/usd-krw.json
+
+      - name: 바뀌었으면 올린다
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add v1/usd-krw.json
+          if git diff --cached --quiet; then
+            echo '바뀐 환율이 없습니다.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message "Update exchange rate ($(jq --raw-output '.date' v1/usd-krw.json))"
+          git pull --rebase
+          git push
+          # 자동 작업이 올린 커밋은 GitHub Pages에 저절로 반영되지 않아 직접 요청한다.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
