@@ -36,14 +36,14 @@ jobs:
             and (.date | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
             and .date >= $previous and .date <= $tomorrow
           ' "$RUNNER_TEMP/rate.json"
+          # 12월 32일처럼 없는 날짜면 date가 실패한다.
+          date --utc --date="$(jq --raw-output '.date' "$RUNNER_TEMP/rate.json")" +%F
 
           jq '{base, quote, date, rate, source: "Frankfurter (https://frankfurter.dev)"}' \
             "$RUNNER_TEMP/rate.json" > "$RUNNER_TEMP/usd-krw.json"
           mv "$RUNNER_TEMP/usd-krw.json" v1/usd-krw.json
 
       - name: 바뀌었으면 올린다
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git add v1/usd-krw.json
           if git diff --cached --quiet; then
@@ -55,5 +55,15 @@ jobs:
           git commit --message "Update exchange rate ($(jq --raw-output '.date' v1/usd-krw.json))"
           git pull --rebase
           git push
-          # 자동 작업이 올린 커밋은 GitHub Pages에 저절로 반영되지 않아 직접 요청한다.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      # 자동 작업이 올린 커밋은 GitHub Pages에 저절로 반영되지 않아 직접 요청한다.
+      # 지난번 요청이 실패했을 수 있으므로 환율이 바뀌지 않았어도 요청한다.
+      - name: 웹 주소에 반영한다
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
