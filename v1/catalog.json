@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 1,
-  "publishedAt": "2026-12-25",
+  "version": 2,
+  "publishedAt": "2026-12-27",
   "categories": [
     {
       "id": "test-category-video",
@@ -150,7 +150,7 @@
           "priceOptions": [
             {
               "id": "test-music-personal-web",
-              "amountMinor": 8000,
+              "amountMinor": 9000,
               "currency": "KRW",
               "billingCycle": {
                 "method": "monthly"
@@ -158,12 +158,12 @@
               "channel": "웹",
               "taxIncluded": true,
               "sourceUrl": null,
-              "checkedAt": "2026-12-25",
+              "checkedAt": "2026-12-27",
               "status": "active"
             },
             {
               "id": "test-music-personal-app",
-              "amountMinor": 9500,
+              "amountMinor": 10500,
               "currency": "KRW",
               "billingCycle": {
                 "method": "monthly"
@@ -171,7 +171,7 @@
               "channel": "앱스토어",
               "taxIncluded": true,
               "sourceUrl": null,
-              "checkedAt": "2026-12-25",
+              "checkedAt": "2026-12-27",
               "status": "active"
             }
           ]
@@ -378,7 +378,7 @@
       "logo": null,
       "iconColor": "#0F766E",
       "homepageUrl": null,
-      "status": "active",
+      "status": "ended",
       "plans": [
         {
           "id": "test-book-all",
