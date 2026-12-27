@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "publishedAt": "2026-12-25",
+  "categories": [
+    {
+      "id": "test-category-video",
+      "name": "영상·OTT"
+    },
+    {
+      "id": "test-category-music",
+      "name": "음악"
+    },
+    {
+      "id": "test-category-ai",
+      "name": "AI"
+    },
+    {
+      "id": "test-category-cloud",
+      "name": "클라우드"
+    },
+    {
+      "id": "test-category-shopping",
+      "name": "쇼핑"
+    },
+    {
+      "id": "test-category-game",
+      "name": "게임"
+    },
+    {
+      "id": "test-category-design",
+      "name": "디자인"
+    },
+    {
+      "id": "test-category-book",
+      "name": "도서"
+    },
+    {
+      "id": "test-category-news",
+      "name": "뉴스·미디어"
+    }
+  ],
+  "services": [
+    {
+      "id": "test-video",
+      "name": "영상 예시",
+      "categoryId": "test-category-video",
+      "keywords": [
+        "video",
+        "비디오",
+        "ott"
+      ],
+      "logo": null,
+      "iconColor": "#B3261E",
+      "homepageUrl": "https://example.com/",
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-video-basic",
+          "name": "베이직",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-video-basic-monthly",
+              "amountMinor": 5000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "id": "test-video-standard",
+          "name": "스탠다드",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-video-standard-monthly",
+              "amountMinor": 10000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            },
+            {
+              "id": "test-video-standard-yearly",
+              "amountMinor": 100000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "yearly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "id": "test-video-old",
+          "name": "구형 요금제",
+          "status": "ended",
+          "priceOptions": [
+            {
+              "id": "test-video-old-monthly",
+              "amountMinor": 3000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "ended"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-music",
+      "name": "음악 예시",
+      "categoryId": "test-category-music",
+      "keywords": [
+        "music",
+        "뮤직"
+      ],
+      "logo": null,
+      "iconColor": "#1B7F4B",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-music-personal",
+          "name": "개인",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-music-personal-web",
+              "amountMinor": 8000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": "웹",
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            },
+            {
+              "id": "test-music-personal-app",
+              "amountMinor": 9500,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": "앱스토어",
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-ai",
+      "name": "AI 예시",
+      "categoryId": "test-category-ai",
+      "keywords": [
+        "인공지능",
+        "에이아이"
+      ],
+      "logo": null,
+      "iconColor": "#3F4754",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-ai-pro",
+          "name": "Pro",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-ai-pro-monthly",
+              "amountMinor": 2000,
+              "currency": "USD",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-cloud",
+      "name": "클라우드 예시",
+      "categoryId": "test-category-cloud",
+      "keywords": [
+        "cloud",
+        "저장공간"
+      ],
+      "logo": null,
+      "iconColor": "#1769AA",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-cloud-100gb",
+          "name": "100GB",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-cloud-100gb-monthly",
+              "amountMinor": 12000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            },
+            {
+              "id": "test-cloud-100gb-yearly",
+              "amountMinor": 120000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "yearly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-shopping",
+      "name": "쇼핑 멤버십 예시",
+      "categoryId": "test-category-shopping",
+      "keywords": [
+        "shopping",
+        "멤버십"
+      ],
+      "logo": null,
+      "iconColor": "#B45309",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-shopping-member",
+          "name": "멤버십",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-shopping-member-monthly",
+              "amountMinor": 4000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-game",
+      "name": "게임 예시",
+      "categoryId": "test-category-game",
+      "keywords": [
+        "game"
+      ],
+      "logo": null,
+      "iconColor": "#6D3FC0",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-game-pass",
+          "name": "패스",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-game-pass-quarterly",
+              "amountMinor": 27000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "interval",
+                "count": 3,
+                "unit": "month"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-design",
+      "name": "디자인 예시",
+      "categoryId": "test-category-design",
+      "keywords": [
+        "design"
+      ],
+      "logo": null,
+      "iconColor": "#B0276B",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-design-team",
+          "name": "팀",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-design-team-yearly",
+              "amountMinor": 240000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "yearly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-book",
+      "name": "도서와 웹툰을 함께 보는 긴 이름의 예시",
+      "categoryId": "test-category-book",
+      "keywords": [
+        "book",
+        "웹툰",
+        "전자책"
+      ],
+      "logo": null,
+      "iconColor": "#0F766E",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-book-all",
+          "name": "전체 이용",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-book-all-30days",
+              "amountMinor": 6000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "interval",
+                "count": 30,
+                "unit": "day"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-news",
+      "name": "뉴스 예시",
+      "categoryId": "test-category-news",
+      "keywords": [
+        "news",
+        "신문"
+      ],
+      "logo": null,
+      "iconColor": "#3F4754",
+      "homepageUrl": null,
+      "status": "active",
+      "plans": [
+        {
+          "id": "test-news-basic",
+          "name": "기본",
+          "status": "active",
+          "priceOptions": [
+            {
+              "id": "test-news-basic-monthly",
+              "amountMinor": 7000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "active"
+            }
+          ]
+        },
+        {
+          "id": "test-news-group",
+          "name": "단체 (가격 확인 불가)",
+          "status": "active",
+          "priceOptions": []
+        }
+      ]
+    },
+    {
+      "id": "test-ended",
+      "name": "종료된 음악 예시",
+      "categoryId": "test-category-music",
+      "keywords": [
+        "ended"
+      ],
+      "logo": null,
+      "iconColor": "#1B7F4B",
+      "homepageUrl": null,
+      "status": "ended",
+      "plans": [
+        {
+          "id": "test-ended-basic",
+          "name": "기본",
+          "status": "ended",
+          "priceOptions": [
+            {
+              "id": "test-ended-basic-monthly",
+              "amountMinor": 5000,
+              "currency": "KRW",
+              "billingCycle": {
+                "method": "monthly"
+              },
+              "channel": null,
+              "taxIncluded": true,
+              "sourceUrl": null,
+              "checkedAt": "2026-12-25",
+              "status": "ended"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
